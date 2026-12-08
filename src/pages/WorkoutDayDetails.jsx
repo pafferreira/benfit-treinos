@@ -14,6 +14,7 @@ import { useCoachScreen } from '../context/coach';
 import BodyMap, { MuscleChips } from '../components/BodyMap';
 import { useExerciseMuscleMap } from '../hooks/useSupabase';
 import { summarizeMuscles } from '../lib/muscles';
+import { duracaoSessaoMinutos } from '../lib/sessao';
 import './WorkoutDayDetails.css';
 
 const FEELING_MICROCOPY = {
@@ -58,14 +59,7 @@ const normalizeDifficulty = (value) => {
         .replace(/[\u0300-\u036f]/g, '');
 };
 
-const getSessionDurationMinutes = (startedAt, lastDoneAt) => {
-    if (!startedAt) return 0;
-    const start = new Date(startedAt).getTime();
-    const end = lastDoneAt ? new Date(lastDoneAt).getTime() : start;
-    const elapsedMs = Math.max(0, end - start);
-    const elapsedMinutes = Math.round(elapsedMs / 60000);
-    return Math.max(1, elapsedMinutes);
-};
+const getSessionDurationMinutes = duracaoSessaoMinutos;
 
 const estimateCalories = ({ startedAt, lastDoneAt, userWeightKg, difficulty }) => {
     const durationMinutes = getSessionDurationMinutes(startedAt, lastDoneAt);

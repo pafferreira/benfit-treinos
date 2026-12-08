@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { sessaoRetomavel } from './sessao.js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
@@ -1917,7 +1918,9 @@ export const supabaseHelpers = {
                 if (!perExercise[log.exercise_id]) perExercise[log.exercise_id] = key
             }
 
-            if (!session.ended_at && !bundle.openSession) {
+            // Só retoma sessão recente: uma esquecida de outro dia faria a
+            // duração e as calorias contarem desde aquele dia (ver sessao.js).
+            if (!session.ended_at && !bundle.openSession && sessaoRetomavel(session.started_at)) {
                 bundle.openSession = { id: session.id, started_at: session.started_at }
                 bundle.completedExercises = [...new Set(logs.map((l) => l.exercise_id).filter(Boolean))]
                 const timestamps = logs
