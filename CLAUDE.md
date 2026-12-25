@@ -37,6 +37,8 @@ Single-page React app using React Router v7 for navigation.
 
 **Backend**: Supabase (PostgreSQL + Auth). No separate server — all data access goes through the Supabase JS client.
 
+**Ben-Time (lembrete de treino)**: fonte do contrato avisos-celular (`padroes/avisos-celular.md` do hub). O celular chama `/api/avisos.php` (rewrite do `vercel.json` para `api/avisos.js`) com uma chave própria, sem login do Supabase; o banco guarda só hashes e responde pelas funções `security definer` de `database/ben_time.sql`. Tela em `src/components/LembreteTreino.jsx`.
+
 **Styling**: Tailwind CSS + `tailwindcss-animate`.
 
 ## Skills (AGENTS.md)
