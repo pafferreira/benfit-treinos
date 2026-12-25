@@ -7,6 +7,7 @@ import { useAvatars, useUserRole } from '../hooks/useSupabase';
 import Modal from '../components/Modal';
 import EditProfileModal from '../components/EditProfileModal';
 import ConfirmationModal from '../components/ConfirmationModal';
+import LembreteTreino from '../components/LembreteTreino';
 import ActivityHistory from '../components/ActivityHistory';
 import { SkeletonProfile } from '../components/SkeletonLoader';
 import './Profile.css';
@@ -34,6 +35,7 @@ const Profile = () => {
     // Modals state
     const [showEditProfile, setShowEditProfile] = useState(false);
     const [showGoals, setShowGoals] = useState(false);
+    const [showLembrete, setShowLembrete] = useState(false);
     const [showAvatarSelector, setShowAvatarSelector] = useState(false);
     const [confirmModal, setConfirmModal] = useState({ isOpen: false, title: '', message: '', onConfirm: null });
 
@@ -320,11 +322,12 @@ const Profile = () => {
                             <ChevronRight size={20} color="var(--color-subtext-light)" />
                         </div>
                     )}
-                    <div className="settings-item">
+                    <div className="settings-item" onClick={() => setShowLembrete(true)}>
                         <div className="item-left">
                             <Bell size={20} className="item-icon" />
-                            <span>Notificações</span>
+                            <span>Lembrete de Treino</span>
                         </div>
+                        <ChevronRight size={20} color="var(--color-subtext-light)" />
                     </div>
                     <div className="settings-item" onClick={() => {
                         const isDark = document.documentElement.classList.toggle('dark');
@@ -355,6 +358,9 @@ const Profile = () => {
                     isLoading={saving}
                 />
             )}
+
+            {/* MODAL: LEMBRETE DE TREINO */}
+            <LembreteTreino isOpen={showLembrete} onClose={() => setShowLembrete(false)} userId={user?.id} />
 
             {/* MODAL: AVATAR SELECTOR */}
             <Modal

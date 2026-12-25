@@ -1,11 +1,11 @@
 {
   "name": "benfit-treinos",
   "private": true,
-  "version": "2.4.3",
+  "version": "2.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test test/ai-multiturn.test.js test/muscles.test.js test/media.test.js test/coach-tools-loop.test.js test/dishes.test.js test/sessao.test.js",
+    "test": "node --test test/ai-multiturn.test.js test/muscles.test.js test/media.test.js test/coach-tools-loop.test.js test/dishes.test.js test/sessao.test.js test/avisos.test.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -15,6 +15,7 @@
     "@supabase/supabase-js": "^2.84.0",
     "canvas-confetti": "^1.9.4",
     "lucide-react": "^0.554.0",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.6"

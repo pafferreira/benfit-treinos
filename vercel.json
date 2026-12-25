@@ -6,6 +6,10 @@
     },
     "rewrites": [
         {
+            "source": "/api/avisos.php",
+            "destination": "/api/avisos"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }
