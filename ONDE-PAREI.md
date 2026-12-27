@@ -10,4 +10,4 @@
 - Banco: `database/ben_time.sql` aplicado no Supabase (projeto benfit) em 27/12/2026. `database/fix_sessoes_esquecidas.sql` não é mais necessário: não há sessão com mais de 4 horas.
 
 ## Próximos passos
-- Com o PAF: testar o lembrete num celular com a versão nova do Ben-Time (ligar pelo QR code, salvar dias e horário, conferir o alarme).
+- [x] Nada aberto aqui. O teste do lembrete no celular está nos próximos passos do `ben-time`, porque depende da versão 0.2.0 dele.
